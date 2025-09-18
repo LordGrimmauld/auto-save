@@ -1,5 +1,8 @@
 mod args;
 
+#[cfg(feature = "notifications")]
+mod notifications;
+
 use std::{
     fs::File,
     io::{self, Read, Write},
@@ -36,6 +39,9 @@ fn main() {
 
     println!("saving to {}...", save_path.to_string_lossy());
 
-    let mut file = File::create(save_path).unwrap();
+    let mut file = File::create(&save_path).unwrap();
     file.write_all(&buf).unwrap();
+
+    #[cfg(feature = "notifications")]
+    notifications::notify_saved(&save_path).ok();
 }

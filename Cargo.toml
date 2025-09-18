@@ -1,11 +1,17 @@
 [dependencies]
 clap = {version = "*", features = ["derive"]}
 infer = {version = "*", default-features = false}
+notify-rust = {version = "*", optional = true}
+anyhow = {version = "*", optional = true}
 sha2 = "*"
 chrono = "*"
 chrono-tz = "*"
 hex = "*"
 dirs = "*"
+
+[features]
+notifications = ["notify-rust", "anyhow"]
+default = ["notifications"]
 
 [package]
 name = "auto-save"
