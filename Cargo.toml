@@ -1,0 +1,16 @@
+[dependencies]
+clap = {version = "*", features = ["derive"]}
+infer = {version = "*", default-features = false}
+sha2 = "*"
+chrono = "*"
+chrono-tz = "*"
+hex = "*"
+dirs = "*"
+
+[package]
+name = "auto-save"
+version = "1.0.0"
+edition = "2024"
+description = "automatically infer file type and save stdin to disk"
+license = "BSD-3-Clause"
+authors = ["Grimmauld"]
